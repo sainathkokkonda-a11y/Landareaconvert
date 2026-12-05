@@ -1,0 +1,317 @@
+<div id="wla-card-wrap">
+  <style>
+    #wla-card-wrap {
+      max-width: 520px;
+      margin: 24px auto;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      border: 1px solid #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #0f172a;
+    }
+    #wla-card-wrap * {
+      box-sizing: border-box;
+    }
+    .wla-header {
+      background: linear-gradient(135deg, #1d6fe8 0%, #0d47a1 100%);
+      padding: 26px 20px 24px;
+      text-align: center;
+      color: #ffffff;
+    }
+    .wla-icon-badge {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: #0b192c;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+    .wla-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .wla-subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .wla-body {
+      padding: 22px 20px 24px;
+      background: #ffffff;
+    }
+    .wla-field {
+      margin-bottom: 16px;
+    }
+    .wla-label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .wla-input,
+    .wla-select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15.5px;
+      color: #0f172a;
+      background: #f0f6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 9px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .wla-input:focus,
+    .wla-select:focus {
+      border-color: #1d6fe8;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 111, 232, 0.15);
+    }
+    .wla-btn {
+      width: 100%;
+      padding: 13px 16px;
+      margin-top: 4px;
+      background: linear-gradient(180deg, #1e73f0 0%, #1458c7 100%);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(20, 88, 199, 0.28);
+      transition: transform 0.12s, filter 0.15s;
+    }
+    .wla-btn:hover {
+      filter: brightness(1.04);
+    }
+    .wla-btn:active {
+      transform: translateY(1px);
+    }
+    .wla-result-box {
+      margin-top: 18px;
+      padding: 16px;
+      background: #eaf3ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 11px;
+      text-align: center;
+    }
+    .wla-result-caption {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1e40af;
+      margin-bottom: 4px;
+    }
+    .wla-result-main {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .wla-result-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 4px;
+    }
+    .wla-breakdown {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #bfdbfe;
+      text-align: left;
+      font-size: 13px;
+    }
+    .wla-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 2px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .wla-row:last-child {
+      border-bottom: none;
+    }
+    .wla-row-label {
+      color: #334155;
+    }
+    .wla-row-val {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .wla-note {
+      margin: 12px 0 0;
+      font-size: 11.5px;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.45;
+    }
+  </style>
+
+  <div class="wla-header">
+    
+    <h2 class="wla-title">Land Area Converter v1.11</h2>
+    <p class="wla-subtitle">Convert land measurements across global and regional units</p>
+  </div>
+
+  <div class="wla-body">
+    <div class="wla-field">
+      <label class="wla-label" for="wlaValue">Area Value</label>
+      <input class="wla-input" type="number" id="wlaValue" value="1" step="any" min="0" />
+    </div>
+
+    <div class="wla-field">
+      <label class="wla-label" for="wlaFromUnit">From Unit</label>
+      <select class="wla-select" id="wlaFromUnit">
+        <optgroup label="Metric (International)">
+          <option value="sqm" selected>Square Meter (m²)</option>
+          <option value="hectare">Hectare (ha)</option>
+          <option value="sqkm">Square Kilometer (km²)</option>
+        </optgroup>
+        <optgroup label="Imperial / US">
+          <option value="acre">Acre (ac)</option>
+          <option value="sqmi">Square Mile (mi²)</option>
+          <option value="sqyd">Square Yard (yd²)</option>
+          <option value="sqft">Square Foot (ft²)</option>
+          <option value="sqin">Square Inch (in²)</option>
+        </optgroup>
+        <optgroup label="Regional (South Asia)">
+          <option value="gunta">Gunta</option>
+          <option value="cent">Cent</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div class="wla-field">
+      <label class="wla-label" for="wlaHighlightUnit">Primary Highlight Unit</label>
+      <select class="wla-select" id="wlaHighlightUnit">
+        <option value="acre" selected>Acre (ac)</option>
+        <option value="hectare">Hectare (ha)</option>
+        <option value="sqm">Square Meter (m²)</option>
+        <option value="sqft">Square Foot (ft²)</option>
+        <option value="sqyd">Square Yard (yd²)</option>
+        <option value="sqkm">Square Kilometer (km²)</option>
+        <option value="sqmi">Square Mile (mi²)</option>
+        <option value="gunta">Gunta</option>
+        <option value="cent">Cent</option>
+      </select>
+    </div>
+
+    <button class="wla-btn" type="button" id="wlaCalcBtn">Convert Land Area</button>
+
+    <div class="wla-result-box" id="wlaResultBox">
+      <div class="wla-result-caption" id="wlaCaption">Converted Area (Acre):</div>
+      <div class="wla-result-main" id="wlaMainVal">0.000247 Acre</div>
+      <div class="wla-result-sub" id="wlaSubVal">1 Square Meter (m²)</div>
+      <div class="wla-breakdown" id="wlaBreakdown"></div>
+    </div>
+
+    <p class="wla-note">
+      Standard international & regional conversion factors applied. Official survey measurements may vary by jurisdiction.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      // Base unit: Square Meter (m²)
+      const factorToSqM = {
+        sqm: 1,
+        hectare: 10000,
+        sqkm: 1000000,
+        acre: 4046.8564224,
+        sqmi: 2589988.110336,
+        sqyd: 0.83612736,
+        sqft: 0.09290304,
+        sqin: 0.00064516,
+        gunta: 101.17141056,
+        cent: 40.468564224
+      };
+
+      const unitMeta = {
+        sqm: { label: "Square Meter (m²)", short: "m²" },
+        hectare: { label: "Hectare (ha)", short: "ha" },
+        sqkm: { label: "Square Kilometer (km²)", short: "km²" },
+        acre: { label: "Acre (ac)", short: "Acres" },
+        sqmi: { label: "Square Mile (mi²)", short: "mi²" },
+        sqyd: { label: "Square Yard (yd²)", short: "yd²" },
+        sqft: { label: "Square Foot (ft²)", short: "ft²" },
+        sqin: { label: "Square Inch (in²)", short: "in²" },
+        gunta: { label: "Gunta", short: "Guntas" },
+        cent: { label: "Cent", short: "Cents" }
+      };
+
+      const orderedKeys = [
+        "sqm", "hectare", "sqkm",
+        "acre", "sqmi", "sqyd", "sqft", "sqin",
+        "gunta", "cent"
+      ];
+
+      const valInput = document.getElementById("wlaValue");
+      const fromSelect = document.getElementById("wlaFromUnit");
+      const highlightSelect = document.getElementById("wlaHighlightUnit");
+      const calcBtn = document.getElementById("wlaCalcBtn");
+      const captionEl = document.getElementById("wlaCaption");
+      const mainValEl = document.getElementById("wlaMainVal");
+      const subValEl = document.getElementById("wlaSubVal");
+      const breakdownEl = document.getElementById("wlaBreakdown");
+
+      function fmt(num) {
+        if (!isFinite(num)) return "0";
+        if (num !== 0 && Math.abs(num) < 0.000001) {
+          return num.toExponential(4);
+        }
+        return Number(num.toFixed(6)).toLocaleString("en-US", {
+          maximumFractionDigits: 6
+        });
+      }
+
+      function render() {
+        const raw = parseFloat(valInput.value);
+        const fromKey = fromSelect.value;
+        const hiKey = highlightSelect.value;
+
+        if (isNaN(raw) || raw < 0) {
+          captionEl.textContent = "Input Notice:";
+          mainValEl.textContent = "Invalid Value";
+          subValEl.textContent = "Please enter 0 or a positive number";
+          breakdownEl.innerHTML = "";
+          return;
+        }
+
+        const totalSqM = raw * factorToSqM[fromKey];
+        const hiConverted = totalSqM / factorToSqM[hiKey];
+
+        captionEl.textContent = "Converted Area (" + unitMeta[hiKey].label + "):";
+        mainValEl.textContent = fmt(hiConverted) + " " + unitMeta[hiKey].short;
+        subValEl.textContent = "From: " + fmt(raw) + " " + unitMeta[fromKey].label;
+
+        let rowsHtml = "";
+        for (const key of orderedKeys) {
+          const v = totalSqM / factorToSqM[key];
+          rowsHtml +=
+            '<div class="wla-row">' +
+              '<span class="wla-row-label">' + unitMeta[key].label + '</span>' +
+              '<span class="wla-row-val">' + fmt(v) + '</span>' +
+            '</div>';
+        }
+        breakdownEl.innerHTML = rowsHtml;
+      }
+
+      valInput.addEventListener("input", render);
+      fromSelect.addEventListener("change", render);
+      highlightSelect.addEventListener("change", render);
+      calcBtn.addEventListener("click", render);
+
+      render();
+    })();
+  </script>
+</div>
