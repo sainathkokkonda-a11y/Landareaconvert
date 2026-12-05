@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Land Area Converter v1.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="wla-card-wrap">
+    <div class="wla-header">
+      <div class="wla-icon-badge" aria-hidden="true">📐</div>
+      <h1 class="wla-title">Land Area Converter v1.0</h1>
+      <p class="wla-subtitle">Convert land measurements across global and regional units</p>
+    </div>
+
+    <div class="wla-body">
+      <div class="wla-field">
+        <label class="wla-label" for="wlaValue">Area Value</label>
+        <input class="wla-input" type="number" id="wlaValue" value="1" step="any" min="0" />
+      </div>
+
+      <div class="wla-field">
+        <label class="wla-label" for="wlaFromUnit">From Unit</label>
+        <select class="wla-select" id="wlaFromUnit">
+          <optgroup label="Metric (International)">
+            <option value="sqm" selected>Square Meter (m²)</option>
+            <option value="hectare">Hectare (ha)</option>
+            <option value="sqkm">Square Kilometer (km²)</option>
+          </optgroup>
+          <optgroup label="Imperial / US">
+            <option value="acre">Acre (ac)</option>
+            <option value="sqmi">Square Mile (mi²)</option>
+            <option value="sqyd">Square Yard (yd²)</option>
+            <option value="sqft">Square Foot (ft²)</option>
+            <option value="sqin">Square Inch (in²)</option>
+          </optgroup>
+          <optgroup label="Regional (South Asia)">
+            <option value="gunta">Gunta</option>
+            <option value="cent">Cent</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="wla-field">
+        <label class="wla-label" for="wlaHighlightUnit">Primary Highlight Unit</label>
+        <select class="wla-select" id="wlaHighlightUnit">
+          <option value="acre" selected>Acre (ac)</option>
+          <option value="hectare">Hectare (ha)</option>
+          <option value="sqm">Square Meter (m²)</option>
+          <option value="sqft">Square Foot (ft²)</option>
+          <option value="sqyd">Square Yard (yd²)</option>
+          <option value="sqkm">Square Kilometer (km²)</option>
+          <option value="sqmi">Square Mile (mi²)</option>
+          <option value="gunta">Gunta</option>
+          <option value="cent">Cent</option>
+        </select>
+      </div>
+
+      <button class="wla-btn" type="button" id="wlaCalcBtn">Convert Land Area</button>
+
+      <div class="wla-result-box" id="wlaResultBox">
+        <div class="wla-result-caption" id="wlaCaption">Converted Area (Acre):</div>
+        <div class="wla-result-main" id="wlaMainVal">0.000247 Acres</div>
+        <div class="wla-result-sub" id="wlaSubVal">From: 1 Square Meter (m²)</div>
+        <div class="wla-breakdown" id="wlaBreakdown"></div>
+      </div>
+
+      <p class="wla-note">
+        Standard international & regional conversion factors applied. Official survey measurements may vary by jurisdiction.
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
