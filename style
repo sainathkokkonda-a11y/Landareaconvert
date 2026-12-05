@@ -1,0 +1,155 @@
+   #wla-card-wrap {
+      max-width: 520px;
+      margin: 24px auto;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      border: 1px solid #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #0f172a;
+    }
+    #wla-card-wrap * {
+      box-sizing: border-box;
+    }
+    .wla-header {
+      background: linear-gradient(135deg, #1d6fe8 0%, #0d47a1 100%);
+      padding: 26px 20px 24px;
+      text-align: center;
+      color: #ffffff;
+    }
+    .wla-icon-badge {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: #0b192c;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+    .wla-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .wla-subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .wla-body {
+      padding: 22px 20px 24px;
+      background: #ffffff;
+    }
+    .wla-field {
+      margin-bottom: 16px;
+    }
+    .wla-label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .wla-input,
+    .wla-select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15.5px;
+      color: #0f172a;
+      background: #f0f6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 9px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .wla-input:focus,
+    .wla-select:focus {
+      border-color: #1d6fe8;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 111, 232, 0.15);
+    }
+    .wla-btn {
+      width: 100%;
+      padding: 13px 16px;
+      margin-top: 4px;
+      background: linear-gradient(180deg, #1e73f0 0%, #1458c7 100%);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(20, 88, 199, 0.28);
+      transition: transform 0.12s, filter 0.15s;
+    }
+    .wla-btn:hover {
+      filter: brightness(1.04);
+    }
+    .wla-btn:active {
+      transform: translateY(1px);
+    }
+    .wla-result-box {
+      margin-top: 18px;
+      padding: 16px;
+      background: #eaf3ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 11px;
+      text-align: center;
+    }
+    .wla-result-caption {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1e40af;
+      margin-bottom: 4px;
+    }
+    .wla-result-main {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .wla-result-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 4px;
+    }
+    .wla-breakdown {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #bfdbfe;
+      text-align: left;
+      font-size: 13px;
+    }
+    .wla-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 2px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .wla-row:last-child {
+      border-bottom: none;
+    }
+    .wla-row-label {
+      color: #334155;
+    }
+    .wla-row-val {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .wla-note {
+      margin: 12px 0 0;
+      font-size: 11.5px;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.45;
+    }
